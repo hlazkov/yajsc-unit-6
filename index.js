@@ -3,6 +3,15 @@ import { getTestData } from './testData.js';
 
 const testData = getTestData(10);
 // ________________________________________________________________________________________________________________________________________________________________
+const myObj = {
+    slice: () => console.log('I\'m a method'),
+};
+const myArr = ['string', 1, true];
+const myStr = '';
+
+myObj.slice();
+myArr.slice('');
+myStr.slice('');
 
 /*
 Arrays top:
@@ -17,7 +26,7 @@ String top:
     includes
     slice
     replace
-    to..Case
+    to..Case // toLowerCase / toUpperCase
 
 Tasks:
  - sentence to const name: the most powerful thing => theMostPowerfulThing
@@ -36,61 +45,70 @@ Tasks:
 
  - parseQuery("name=John&age=20&city=New%20York"); // { name: "John", age: "20", city: "New York" }
 */
+console.log(testData);
 
-//  - isAnagram("Listen", "Silent"); // true
+const filterTest = testData.phrases.filter((phrase) => {
+    return phrase.length > 25;
+});
+
+const engineer = testData.people.find(person => {
+    return person.bio.includes('engineer');
+});
+// console.log(engineer);
+
+const peopleNames = testData.fullNames.map(fullName => {
+    const splitted = fullName.split(' '); // ['Jerome','Ryan','Kertzmann']
+    return {
+        firstName: splitted[0],
+        midlleName: splitted[1],
+        lastName: splitted[2],
+    };
+});
+// console.log(peopleNames);
+
+peopleNames.forEach(fullName => {
+    // console.log(`My name is ${fullName.firstName}, :)`);
+});
+
+const bioReduced = testData.people.reduce((acc, person) => {
+
+    const thisPersonsBio = person.bio.replaceAll(',', '').split(' ');
+
+    let hobbies = '';
+    thisPersonsBio.forEach(el => {
+
+        if (!acc.includes(el)){
+            hobbies = hobbies + el + ' ';
+        } else console.log('We already have this ' + el);
+
+    });
+
+    return acc + hobbies;
+}, 'I con do stuff like ');
+
+console.log(bioReduced);
+
+const age = testData.people.reduce((acc, person) => {
+    return Number(acc) + Number(person.age);
+}, '0');
+
+console.log(age);
+
+const myAngelina = 'Angelina Royal Metz';
+
+// const everySymbolArray = myAngelina.split('');
+// everySymbolArray.forEach((s, i) => console.log(`${i}: ${s}`));
+
+console.log(myAngelina.toUpperCase());
+console.log(myAngelina.toLowerCase());
+
+// isAnagram("Listen", "Silent"); // true
+
 const isAnagram = (word1, word2) => {
-    const chars1 = word1.split('').map(c => c.toLowerCase()).sort(); // ['l', 'i', 's', 't', 'e', 'n']
-    const chars2 = word2.split('').map(c => c.toLowerCase()).sort(); // ['s', 'i', 'l', ...]
-    return chars1.join('') === chars2.join('');
+    const w1 = word1.toLowerCase().split(''); // l, i, s, t, e, n
+    const w2 = word2.toLowerCase().split(''); // s, i, l, e, n, t
+    const w1sorted = w1.sort().join('');
+    const w2sorted = w2.sort().join('');
+    return w1sorted === w2sorted;
 }
-console.log(isAnagram("Listen", "Silent"));
-
-// sort чи змінює ( Змінює скотиняка)
-console.log(JSON.stringify(testData.people.map(p => p.age)));
-const ageSorted = testData.people.sort((p1, p2) => p1.age > p2.age ? -1 : 1);
-console.log(JSON.stringify(testData.people.map(p => p.age)));
-
-// console.log(JSON.stringify(testData.withHashTags));
-// console.log('______________________________');
-const withoutHashTags = testData.withHashTags.replaceAll('#', '');
-
-const groupBy = (arr, keyName) => {
-    const result = {};
-    arr.reduce((acc, p) => {
-        if (Object.keys(acc).includes(p[keyName]))
-            acc[p[keyName]].push(p);
-        else {
-            const currentKeyName = p[keyName];
-            Object.assign(acc, {[currentKeyName]: [p] });
-        }
-        
-        return acc;
-    }, result)
-
-    return result;
-}
-// console.log(JSON.stringify(testData.people));
-// console.log('______________________________');
-// const test = groupBy(testData.people, 'sex');
-// console.log(JSON.stringify(test.male));
-// console.log(JSON.stringify(test.female));
-
-
-testData.phrases
-    .map((p) => {
-        const length = p.length;
-        const first = p[0].toUpperCase();
-        const last = p[length - 1].toUpperCase();
-        return first + p.slice(1, length - 1) + last;
-    })
-    .forEach((p) => console.log(p));
-
-/**
- * Capitalize fist and last..
- * @param {*} testData 
- * @returns 
- */
-const myCapitalizerFOrFIrstAndLastLetter = (testData) => 
-testData.phrases
-    .map((p) => p.slice(0, 1).toUpperCase() + p.slice(1, -2) + p.slice(-1).toUpperCase())
-    .forEach((p) => console.log(p));
+console.log(`my result = ${isAnagram("Listen", "Silent")}`);
